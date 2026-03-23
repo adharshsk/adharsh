@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoleStyle Kerala | Premium Sneaker Store</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: #fbfbfd; color: #1a1a1a; scroll-behavior: smooth; }
+
+        /* --- HERO / COVER PAGE --- */
+        .hero {
+            height: 100vh; width: 100%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1600&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white;
+        }
+        .hero h1 { font-size: clamp(3.5rem, 12vw, 7rem); font-weight: 800; letter-spacing: -4px; line-height: 0.8; }
+        .hero h1 span { color: #ff4757; }
+        .hero p { margin: 25px 0 35px; font-size: 1.2rem; max-width: 500px; opacity: 0.9; }
+        .cta-btn { 
+            padding: 20px 50px; background: #ff4757; color: white; border: none; 
+            border-radius: 50px; font-weight: 800; cursor: pointer; transition: 0.4s; font-size: 14px;
+        }
+        .cta-btn:hover { background: white; color: black; transform: scale(1.05); }
+
+        /* --- STICKY NAVIGATION --- */
+        header { 
+            position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(15px);
+            z-index: 1000; padding: 15px 5%; box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .nav-main { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .logo { font-weight: 800; font-size: 26px; letter-spacing: -1.5px; }
+        .logo span { color: #ff4757; }
+        
+        .cart-pill { background: #000; color: white; padding: 12px 24px; border-radius: 50px; cursor: pointer; font-weight: 700; font-size: 14px; }
+
+        /* DEPARTMENTS (MEN, WOMEN, KIDS) */
+        .dept-nav { display: flex; gap: 30px; justify-content: center; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
+        .dept-link { font-weight: 800; font-size: 14px; color: #999; cursor: pointer; text-transform: uppercase; transition: 0.3s; position: relative; }
+        .dept-link.active { color: #000; }
+        .dept-link.active::after { content: ''; position: absolute; bottom: -16px; left: 0; width: 100%; height: 3px; background: #ff4757; }
+
+        /* --- PRODUCT GRID --- */
+        .container { max-width: 1400px; margin: auto; padding: 40px 5%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .card { background: white; padding: 25px; border-radius: 25px; border: 1px solid #f0f0f0; transition: 0.4s; position: relative; text-align: center;}
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+        .card img { width: 100%; height: 200px; object-fit: contain; margin-bottom: 15px; }
+        .tag { font-size: 10px; font-weight: 800; color: #ff4757; text-transform: uppercase; margin-bottom: 8px; display: block; }
+        .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .price { font-size: 1.4rem; font-weight: 800; color: #1a1a1a; }
+
+        .add-btn { background: #000; color: white; border: none; padding: 15px; width: 100%; border-radius: 15px; font-weight: 700; cursor: pointer; margin-top: 15px; transition: 0.3s; }
+        .add-btn:hover { background: #ff4757; }
+
+        /* --- KERALA DELIVERY TRACKER --- */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
+        .track-card { background: white; width: 95%; max-width: 600px; border-radius: 30px; overflow: hidden; }
+        .map-bg { height: 350px; background: #f4f7f9; position: relative; border-bottom: 1px solid #eee; }
+        
+        /* Map Nodes */
+        .city { position: absolute; width: 12px; height: 12px; background: #000; border-radius: 50%; }
+        .city::before { content: attr(data-name); position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 800; white-space: nowrap; }
+        
+        .truck { position: absolute; font-size: 30px; transition: all 2.5s cubic-bezier(0.4, 0, 0.2, 1); z-index: 10; transform: translate(-50%, -50%); }
+
+        .status-box { padding: 30px; text-align: center; }
+        .bar { height: 8px; background: #eee; border-radius: 10px; margin: 20px 0; overflow: hidden; }
+        .fill { height: 100%; background: #2ed573; width: 0%; transition: 1.5s; }
+
+        /* --- BAG --- */
+        .bag-overlay { position: fixed; top: 0; right: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; justify-content: flex-end; z-index: 1500; }
+        .bag-side { width: 400px; background: white; height: 100%; padding: 40px; display: flex; flex-direction: column; }
+        .bag-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>SOLE<span>STYLE</span></h1>
+        <p>Premium Sneakers delivered across Kerala. Fast, Authentic, Elite.</p>
+        <button class="cta-btn" onclick="document.getElementById('store').scrollIntoView()">Shop Men, Women & Kids</button>
+    </section>
+
+    <header id="store">
+        <div class="nav-main">
+            <div class="logo">SOLE<span>STYLE</span></div>
+            <div class="cart-pill" onclick="toggleBag()">MY BAG (<span id="cart-count">0</span>)</div>
+        </div>
+        <div class="dept-nav">
+            <div class="dept-link active" onclick="setDept('all', this)">All</div>
+            <div class="dept-link" onclick="setDept('men', this)">Men</div>
+            <div class="dept-link" onclick="setDept('women', this)">Women</div>
+            <div class="dept-link" onclick="setDept('kids', this)">Kids</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="grid" id="product-display"></div>
+    </div>
+
+    <div class="modal" id="trackModal">
+        <div class="track-card">
+            <div class="map-bg">
+                <div class="city" data-name="KOZHIKODE" style="top: 20%; left: 40%;"></div>
+                <div class="city" data-name="KOCHI HUB" style="top: 50%; left: 50%;"></div>
+                <div class="city" data-name="TRIVANDRUM" style="top: 85%; left: 60%;"></div>
+                <div id="delivery-truck" class="truck">🚚</div>
+            </div>
+            <div class="status-box">
+                <h2 id="t-title">Preparing Order</h2>
+                <p id="t-desc" style="color:#666; font-size:14px;">Warehouse: Kochi Central</p>
+                <div class="bar"><div id="p-fill" class="fill"></div></div>
+                <button class="add-btn" onclick="closeTrack()">CONTINUE SHOPPING</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bag-overlay" id="bagOverlay" onclick="toggleBag()">
+        <div class="bag-side" onclick="event.stopPropagation()">
+            <h2 style="font-size: 2rem; margin-bottom: 20px;">Your Bag</h2>
+            <div id="bag-list" style="flex-grow: 1; overflow-y: auto;"></div>
+            <div style="border-top: 2px solid #eee; padding-top: 20px;">
+                <h3 id="total-price" style="font-size: 1.8rem; margin-bottom: 20px;">Total: ₹0</h3>
+                <button class="add-btn" style="background:#2ed573;" onclick="checkout()">PLACE ORDER IN KERALA</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Air Max Pulse", price: 12499, dept: "men", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" },
+            { id: 2, name: "Ultraboost 22", price: 18999, dept: "men", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400" },
+            { id: 3, name: "AF1 Shadow", price: 9999, dept: "women", img: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400" },
+            { id: 4, name: "Cali Dream", price: 7499, dept: "women", img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400" },
+            { id: 5, name: "Jordan Kids GS", price: 8999, dept: "kids", img: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=400" },
+            { id: 6, name: "Superstar Tiny", price: 3499, dept: "kids", img: "https://images.unsplash.com/photo-1520256862855-398228c41684?w=400" }
+        ];
+
+        let cart = [];
+        let currentDept = 'all';
+
+        function render() {
+            const items = products.filter(p => currentDept === 'all' || p.dept === currentDept);
+            document.getElementById('product-display').innerHTML = items.map(p => `
+                <div class="card">
+                    <img src="${p.img}">
+                    <span class="tag">${p.dept}</span>
+                    <h3>${p.name}</h3>
+                    <div class="price">₹${p.price.toLocaleString('en-IN')}</div>
+                    <button class="add-btn" onclick="addToBag(${p.id})">ADD TO BAG</button>
+                </div>
+            `).join('');
+        }
+
+        function setDept(d, el) {
+            document.querySelectorAll('.dept-link').forEach(l => l.classList.remove('active'));
+            el.classList.add('active');
+            currentDept = d;
+            render();
+        }
+
+        function addToBag(id) {
+            const p = products.find(x => x.id === id);
+            const inCart = cart.find(i => i.id === id);
+            if (inCart) inCart.qty++; else cart.push({...p, qty:1});
+            updateUI();
+        }
+
+        function removeFromBag(id) {
+            const i = cart.findIndex(x => x.id === id);
+            if (cart[i].qty > 1) cart[i].qty--; else cart.splice(i,1);
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('cart-count').innerText = cart.reduce((s,i)=>s+i.qty, 0);
+            const total = cart.reduce((s,i)=>s+(i.price*i.qty), 0);
+            document.getElementById('total-price').innerText = "Total: ₹" + total.toLocaleString('en-IN');
+            document.getElementById('bag-list').innerHTML = cart.map(i => `
+                <div class="bag-item">
+                    <div><strong>${i.name}</strong><br><small>₹${i.price.toLocaleString('en-IN')} x ${i.qty}</small></div>
+                    <button onclick="removeFromBag(${i.id})" style="color:red; background:none; border:none; cursor:pointer; font-weight:800;">REMOVE</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleBag() {
+            const b = document.getElementById('bagOverlay');
+            b.style.display = (b.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function checkout() {
+            if (cart.length === 0) return alert("Bag is empty!");
+            toggleBag();
+            document.getElementById('trackModal').style.display = 'flex';
+            
+            const truck = document.getElementById('delivery-truck');
+            const fill = document.getElementById('p-fill');
+            const title = document.getElementById('t-title');
+            const desc = document.getElementById('t-desc');
+
+            // Kochi Start
+            truck.style.top = "50%"; truck.style.left = "50%";
+            fill.style.width = "20%";
+            title.innerText = "Order Confirmed";
+            desc.innerText = "Dispatching from Kochi Central Hub...";
+
+            setTimeout(() => {
+                truck.style.top = "85%"; truck.style.left = "60%"; // TVM
+                title.innerText = "Delivered";
+                desc.innerText = "Successful Delivery in Trivandrum!";
+                fill.style.width = "100%";
+            }, 5000);
+
+            cart = []; updateUI();
+        }
+
+        function closeTrack() { document.getElementById('trackModal').style.display = 'none'; }
+
+        render();
+    </script>
+</body>
+</html>
